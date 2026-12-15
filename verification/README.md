@@ -1,5 +1,9 @@
 # Rincoin Consensus Transition — Verification
 
+> **Status note (2026-12-15).** The transition took place on 2026-11-30. The tests of the changes between
+> Rincoin Community Core 1.2.0 and 1.2.1, with the switch of a 1.1.0 node to the 1.2 chain, are in
+> [`core-1.2.1/`](core-1.2.1/).
+>
 > **Status note (2026-09-21).** Rincoin Community Forge has selected S6/b for its implementation
 > (see the [root README](../README.md) and [`../technology/`](../technology/)). The evidence for
 > that implementation, the current development build of Rincoin Community Core 1.2.0, is in

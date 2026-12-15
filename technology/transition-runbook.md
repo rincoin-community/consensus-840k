@@ -1,7 +1,13 @@
 # Operating through block 840,000 — runbook
 
 Status: Guidance for operators of Rincoin Community Core 1.2.0 and the software around it.
-Date: 2026-10-11
+Date: 2026-10-11; notes marked 2026-12-15 added after the height
+
+> **Note (2026-12-15).** Block 840,000 was mined on 2026-11-30, and two chains continue from block
+> 840,010. To check that a node is on the chain of Rincoin Community Core, compare
+> `getblockhash 840010` with
+> `000000031c1c3b8017518e42e229583dc15ea943059435a8ae65431a8768a0bb`. A node that ran other software
+> past the height: see [section 7](#7-if-a-node-is-on-the-wrong-chain).
 
 This document says what node operators, pools, exchanges, Electrum server operators, wallet
 providers and their users should do before, at and after block height 840,000. The rules
@@ -15,6 +21,8 @@ At 2026-10-11 the chain was at height 774,346 and blocks came every 67 seconds o
 the previous week. At that rate block 840,000 arrives around **2026-12-01**; at the target spacing
 of 60 seconds it would be 2026-11-26. Recompute the estimate from your own node in the last
 weeks before the height; do not plan to the hour from this page.
+
+*2026-12-15:* the block time of block 840,000 is 2026-11-30 01:33:25 UTC.
 
 ## 2. What everyone has to do
 
@@ -129,6 +137,13 @@ the old software stored that block as invalid and 1.2.0 keeps the mark; then eit
 - run `invalidateblock` with the hash of block 840,000 on the node's current chain
   (`getblockhash 840000`) and `reconsiderblock` with the hash of block 840,000 of the 1.2.0 chain,
   then restart the node or let it reconnect to its peers.
+
+*2026-12-15:* the two chains share blocks 840,000 to 840,009, so use block **840,010** instead of
+840,000 in the last step. From **1.2.1** on neither step is needed: at its first start on such a data
+directory the node checks the blocks from 840,000 again under its own rules and moves to the 1.2
+chain by itself once it has peers of that chain. Only a pruned node that no longer has the blocks from
+840,000 on needs `-reindex`. This was tested with the data directory of a 1.1.0 node
+([migration test](../verification/core-1.2.1/migration-test.md)).
 
 ## 8. Test networks
 

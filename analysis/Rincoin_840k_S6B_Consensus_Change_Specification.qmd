@@ -3,8 +3,8 @@ title: "Rincoin 840k S6/b Consensus Change Specification"
 subtitle: "Bounded Height-Only Customized Halving Transition"
 author: "Rincoin Community Forge"
 date: "2026-08-07"
-document-version: "1.1"
-status: "Selected for implementation (Rincoin Community Core 1.2.0) — not yet activated consensus"
+document-version: "1.2"
+status: "In force on the chain of Rincoin Community Core since block 840,000 (2026-11-30)"
 format:
   pdf:
     toc: true
@@ -25,12 +25,13 @@ link-citations: true
 
 This is the specification of the S6/b consensus change at block height
 840,000. On 2026-09-19 Rincoin Community Forge selected S6/b for its
-implementation, Rincoin Community Core 1.2.0. The rule is independently
-implementable; it is not yet activated consensus and does not activate itself.
+implementation, Rincoin Community Core 1.2.0. The rule is in force on the chain
+of that implementation since block 840,000 of 2026-11-30.
 
-**Document version 1.1 · Public-review date 2026-08-07 · Revised 2026-09-19
-(status and the height-840,000 coinbase exception; the rule, the vectors and the
-arithmetic are unchanged from version 1.0)**
+**Document version 1.2 · Public-review date 2026-08-07 · Revised 2026-09-19
+(version 1.1: status and the height-840,000 coinbase exception) and 2026-12-15
+(version 1.2: status and references to the released implementation). The rule,
+the vectors and the arithmetic are unchanged from version 1.0.**
 
 S6/b is a provisional deterministic bounded interpretation of Customized
 Halving Scenario II pending clarification from the study's author. This
@@ -214,13 +215,22 @@ coinbase construction must include fees correctly and must never treat the
 # Chain Separation and Replay
 
 This monetary specification does not select a chain-separation commitment or a
-transaction-replay policy. Those are unresolved until a separate reviewed
-specification fixes their exact bytes, activation behavior, and test vectors.
-Implementers must not infer branch identity from the subsidy amount alone.
+transaction-replay policy. Both are fixed in the technical specification of the
+transition, `technology/consensus-transition.md` in the same repository: there
+is no mandatory commitment, and transactions are replay-protected by
+`SIGHASH_FORKID` with the fork ID 840. Implementers must not infer branch identity from the subsidy amount alone.
 
-# Reference Implementation Placeholders
+# Reference Implementation
 
-A testing-mode-only candidate implementation now fills these references (it
+The rule was released in Rincoin Community Core
+[`v1.2.0`](https://github.com/rincoin-community/rincoin-core/releases/tag/v1.2.0)
+on 2026-10-11. The executed tests are in
+[`verification/core-1.2.0-dev.2/`](../verification/core-1.2.0-dev.2/) and
+[`verification/core-1.2.1/`](../verification/core-1.2.1/).
+
+# Testing-Mode Implementation (September 2026, historical) {#testing-mode}
+
+The text of this section is kept from document version 1.1. A testing-mode-only candidate implementation now fills these references (it
 is not final, adopted, production-ready, official, or activation-ready --
 these remain identifiers to re-confirm and immutably lock before any actual
 release decision, not a readiness claim):

@@ -19,6 +19,7 @@ PUBLIC_QMDS = [
     ROOT / "Rincoin_Whitepaper_S1_Candidate.qmd",
     ROOT / "Rincoin_Whitepaper_S5B_Candidate.qmd",
     ROOT / "Rincoin_Whitepaper_S6B_Candidate.qmd",
+    ROOT / "Rincoin_Whitepaper.qmd",
     ROOT / "Rincoin_840k_S1_Consensus_Change_Specification.qmd",
     ROOT / "Rincoin_840k_S5B_Consensus_Change_Specification.qmd",
     ROOT / "Rincoin_840k_S6B_Consensus_Change_Specification.qmd",

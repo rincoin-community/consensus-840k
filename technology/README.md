@@ -1,6 +1,7 @@
 # Rincoin Consensus Transition — Technology
 
-Status: Working specification for Rincoin Community Core 1.2.0 (updated 2026-09-21)
+Status: Specification for Rincoin Community Core 1.2.0, in force on its chain since block 840,000 of
+2026-11-30 (updated 2026-12-15)
 
 This folder covers the *technical* side of the height-840,000 transition as implemented by
 Rincoin Community Core: what changes, how blocks and transactions of different continuations are
@@ -10,10 +11,10 @@ kept apart, and what integrators must do. The monetary reasoning lives in
 **Decision status.** Rincoin Community Forge has selected the **S6/b** monetary scenario for its
 implementation, because it offers the widest achievable compatibility with other Rincoin software
 and the best chance of a common chain. This is a decision about Community Core's own
-implementation; it is not a statement that the whole network has agreed. Community Forge will
-contact the maintainers of every known Rincoin implementation to align the rules at 840,000. All
-rules and constants are fixed as of 2026-09-19; test vectors will be published with the 1.2.0
-source.
+implementation; it is not a statement that the whole network has agreed. No common rules for all
+implementations were agreed before the height, and two chains continue from block 840,010
+([`consensus-transition.md §8`](consensus-transition.md#8-release-status-and-safeguards)). All rules
+and constants are fixed as of 2026-09-21; the test vectors are part of the 1.2.0 source.
 
 ## In brief, for pool, exchange, wallet, and mining-software developers
 
@@ -41,13 +42,16 @@ source.
   (BIP22). A pool that builds its own coinbase copies the bytes after the BIP34 height push; some
   pool software does this automatically, some ignores the field. It is not a consensus rule and
   not proof of anything ([§6](consensus-transition.md#6-voluntary-signalling-coinbaseauxflags)).
-- **Peers.** Protocol version and user-agent strings are diagnostic; 1.2.0 advertises protocol
-  version 70019. From 840,000, Community Core disconnects peers announcing a protocol version below
-  70018 (a networking policy that predates this change); no service bit is introduced.
+- **Peers.** Protocol version and user-agent strings are diagnostic; the 1.2 line advertises protocol
+  version 70019. From 840,000, 1.2.0 disconnects peers announcing a protocol version below 70018, and
+  1.2.1 those below 70019, which includes the 1.1.0 releases
+  ([§7](consensus-transition.md#7-node-identity-and-peer-policy)). This is a networking policy; no
+  service bit is introduced.
 - **Timeline.** Rincoin Community Core 1.2.0 was released on 2026-10-11 ([`v1.2.0`](https://github.com/rincoin-community/rincoin-core/releases/tag/v1.2.0)); the
   executed tests are in [`../verification/core-1.2.0-dev.2/`](../verification/core-1.2.0-dev.2/).
-  On 2026-10-11 the mainnet height was 774,346; at the block rate of the previous week block
-  840,000 is expected around 2026-12-01. This is an estimate.
+  Block 840,000 followed on 2026-11-30. Version 1.2.1 is prepared in
+  [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin), where development continues; its tests are
+  in [`../verification/core-1.2.1/`](../verification/core-1.2.1/).
 
 ## Documents
 
@@ -56,7 +60,7 @@ source.
   compatibility, the `SIGHASH_FORKID` replay protection with its exact constants and boundary
   behavior, the voluntary signalling tag, node identity, release status and safeguards.
 - **[`replay-protection-comparison.md`](replay-protection-comparison.md)** — technical comparison
-  of the two replay-protection mechanisms currently planned by Rincoin implementations
+  of the two replay-protection mechanisms used by Rincoin implementations
   (the `SIGHASH_FORKID` signature hash and the required "RIN3" transaction version), and a table of the other rule
   differences between the implementations as verified in their code.
 - **[`response-to-rip-0009.md`](response-to-rip-0009.md)** — our assessment (August 2026, kept
@@ -69,6 +73,8 @@ source.
   change what, and the adoption timeline.
 
 ## What we will do
+
+*(As published before the height, 2026-09-21.)*
 
 - Ship exactly one compiled-in monetary scenario (S6/b); never a runtime switch.
 - Keep the replay-protected signature hash as the transaction replay mechanism for pre-SegWit and

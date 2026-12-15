@@ -1,0 +1,199 @@
+---
+title: "Rincoin Whitepaper"
+subtitle: "The Rules of Rincoin Community Core 1.2"
+author: "Rincoin Community Forge"
+date: "2026-12-15"
+document-version: "2.0"
+status: "Final"
+format:
+  pdf:
+    toc: true
+    number-sections: true
+    colorlinks: true
+geometry: "a4paper,margin=1.5in,portrait"
+header-includes:
+  - '\titlehead{\centering\includegraphics[width=2.4in]{includes/assets/rincoin.png}}'
+license: "CC-BY-4.0"
+bibliography: references.bib
+csl: chicago-author-date.csl
+link-citations: true
+---
+
+::: {.callout-note}
+## About this document
+
+**Document version 2.0**
+
+This whitepaper describes Rincoin under the S6/b monetary schedule as
+implemented by Rincoin Community Core 1.2 and in force on its chain since block
+840,000 of 2026-11-30. Another implementation follows different rules from that
+height on a chain of its own; this document does not describe it. Version 1.0
+of 2026-08-07, the S6/b candidate, was a discussion draft and is kept unchanged
+in the same repository.
+:::
+
+# Abstract {.unnumbered}
+
+Rincoin is a decentralized Layer-1 UTXO cryptocurrency secured by proof of
+work. It combines direct ownership and independent validation with a 60-second
+target block interval, the memory-hard RinHash proof-of-work construction, and
+Dark Gravity Wave v3 difficulty adjustment. Its monetary rule is deterministic:
+the maximum permitted block subsidy depends only on block height.
+
+{{< include includes/whitepaper/S6B_abstract_monetary.qmd >}}
+
+From height 840,000, transaction signatures are bound to this chain by a
+replay-protected signature hash with the fork ID 840.
+
+The network has no premine or developer tax, as stated in the original RinCoin
+whitepaper [@rincoinWhitepaper2025]. Its operation depends on independently
+validating nodes, miners, wallets, and services choosing compatible software.
+
+# Rincoin
+
+Rincoin is a proof-of-work digital currency for direct settlement and
+self-custody. Independent full nodes validate transactions and blocks; miners
+order transactions by extending the valid chain with the greatest cumulative
+work [@rincoinCore2026deployed].
+
+The design combines one-minute target blocks with a memory-hard proof-of-work
+function and finite, predictable issuance. It favors a compact base layer,
+transparent validation rules, open-source software, and direct control of
+private keys.
+
+{{< include includes/whitepaper/S6B_parameter_table.qmd >}}
+
+# Ledger and Transactions
+
+Rincoin transactions consume existing unspent transaction outputs and create
+new outputs. Spending authority is evaluated under the applicable signature and
+script rules. During block validation, full nodes verify that referenced inputs
+are available and value-conserving and perform input-script checks before
+updating the UTXO set [@rincoinCore2026deployed].
+
+Each block contains a coinbase transaction that may claim no more than the
+height-dependent subsidy plus transaction fees. Fees transfer existing RIN to
+miners and are not new issuance. If a miner claims less than the maximum
+permitted subsidy, the difference is not reissued
+[@rincoinCore2026deployed]. Block 840,000 alone had to
+[claim the exact maximum](#sec-transition).
+
+Segregated Witness is active. Taproot keeps the deployment schedule inherited
+from Litecoin, which starts at height 2,161,152. Mimblewimble Extension Blocks
+(MWEB) are not activated on mainnet.
+
+# Blocks, Proof of Work and Difficulty
+
+Miners assemble valid transactions into candidate blocks and search for a
+header whose proof-of-work hash satisfies the current target. RinHash combines
+BLAKE3, Argon2d, and SHA3-256. Its memory-hard stage is intended to increase the
+cost of fixed-function specialization compared with simple hash-only
+proof-of-work designs. This resistance depends on the parameters and is not a
+permanent guarantee of equal CPU, GPU, FPGA, or ASIC economics
+[@rincoinCore2026deployed].
+
+Rincoin targets one block every 60 seconds. Dark Gravity Wave v3 adjusts
+difficulty from recent block history so that the network can respond to changes
+in available hashrate. Difficulty adjustment governs the work required for a
+valid block; it does not alter the subsidy schedule
+[@rincoinCore2026deployed].
+
+Nodes choose among valid histories by cumulative proof of work. A chain with
+more blocks is not necessarily preferred if it represents less accumulated
+work.
+
+{{< include includes/whitepaper/S6B_monetary_policy.qmd >}}
+
+# The Transition at Height 840,000 {#sec-transition}
+
+Three consensus rules changed at height 840,000. Each is applied by the height
+of the block being validated. The exact definitions are in the technical
+specification [@rincoinTransitionSpec2026].
+
+**Subsidy.** The maximum block subsidy follows the S6/b schedule above, starting
+with 4 RIN.
+
+**Exact claim in block 840,000.** In this single block the coinbase had to claim
+the full amount,
+
+$$
+C = F + 4\ \mathrm{RIN},
+$$
+
+where $C$ is the sum of the coinbase outputs and $F$ the sum of the transaction
+fees. The previous rules permit at most 3.125 RIN plus fees at this height, so
+software that applies them rejects the block. At every other height the claim
+is only limited from above.
+
+**Replay protection.** Signatures of pre-SegWit and SegWit version 0 inputs set
+the flag `SIGHASH_FORKID` (`0x40`) and sign the BIP143 digest, in which the hash
+type carries the fork ID 840. This is the form used by Bitcoin Cash and Bitcoin
+Gold. A signature made under the earlier rules is invalid from height 840,000
+on, and a signature made under the new rules is invalid under the earlier ones.
+
+| Constant | Value |
+| :--- | :--- |
+| Transition height | 840,000 |
+| Signature hash flag | `SIGHASH_FORKID` = `0x40` |
+| Fork ID | 840 (`0x000348`) |
+| Flag and fork ID as one number | `0x00034840` |
+| End of a `SIGHASH_ALL` preimage | `41 48 03 00` |
+
+No marker is required in the coinbase, and the transaction version keeps its
+ordinary meaning. Valid blocks, balances, and ownership from before the height
+are unaffected.
+
+## Record of the transition
+
+| Date (UTC) | Event |
+| :--- | :------- |
+| 2026-09-19 | S6/b selected for Rincoin Community Core |
+| 2026-09-21 | Replay protection fixed in its final form |
+| 2026-10-11 | Rincoin Community Core 1.2.0 released [@rincoinCommunityCore2026] |
+| 2026-11-30 01:33:25 | Block 840,000 |
+| 2026-11-30 01:47:13 | Block 840,010, the first block that differs from the chain of Rincoin Core 1.1.0 |
+
+The times of the two blocks are their block times. Blocks 840,000 to 840,009 are
+common to both chains; block 840,010 is the first one with an ordinary
+transaction. The hashes on the chain described here are:
+
+| Height | Block hash |
+| :--- | :-------------- |
+| 840,000 | `000000000b4c4f740de46f07bf228043 a99c5c344e230d2d4fdd3ff2584aacd6` |
+| 840,010 | `000000031c1c3b8017518e42e229583d c15ea943059435a8ae65431a8768a0bb` |
+
+# Mining Incentives and Network Security
+
+Miner revenue consists of block subsidy and transaction fees. Its economic
+value depends on the RIN price, usable liquidity, fee demand, hardware
+efficiency, energy cost, and competition among miners.
+
+{{< include includes/whitepaper/S6B_mining_transition.qmd >}}
+
+As subsidy declines, security depends increasingly on transaction fees, coin
+value, efficient mining, and the willingness of independent operators to
+support the network. A nominal reward alone cannot ensure decentralization,
+liquidity, or resistance to reorganization.
+
+# Network Operation and Protocol Evolution
+
+Rincoin operates through independently validating nodes, miners, wallets,
+exchanges, explorers, and other services using compatible rules. Validating
+nodes independently enforce the consensus rules implemented by the software
+they choose to run.
+
+Nodes of the 1.2 line announce protocol version 70019. They refuse peers below
+a minimum version, which is 70017 up to the transition. From height 840,000 it
+is 70018 in version 1.2.0 and 70019 from version 1.2.1 on, so that a node
+connects only to peers of the 1.2 line. This is a networking policy; it does not
+affect the validity of blocks.
+
+Consensus changes require publicly inspectable specifications and software,
+testable boundary behavior, compatible deployments, and voluntary adoption by
+network participants.
+
+# References {.unnumbered}
+
+The S6/b specification [@rincoinS6BSpecFinal2026] defines the subsidy
+arithmetic and its test vectors. The scenario analysis [@rincoinAnalysis2026]
+compares it with the other schedules that were considered.

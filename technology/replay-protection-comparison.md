@@ -9,6 +9,11 @@ were run against each other was added on 2026-09-20, [§5](#5-observed-behavior)
 follows Revision 6.0 of the specification, in which Community Core's mechanism has the
 `SIGHASH_FORKID` form)
 
+> **Note (2026-12-15).** Written before the height and kept as published; only the minimum peer
+> version of 1.2.1 was added to the table in [§4](#4-other-rule-differences-between-the-two-implementations).
+> What happened at the height is in
+> [`consensus-transition.md §8`](consensus-transition.md#8-release-status-and-safeguards).
+
 Two Rincoin implementations plan to change the rules at mainnet height 840,000, and each uses a
 different mechanism to keep ordinary transactions from being valid on both continuations:
 
@@ -136,7 +141,7 @@ Verified in the source of `Rin-coin/rincoin` at commit `a1b12dc8c` and of the Ri
 | Taproot / MWEB (mainnet) | Taproot at the Litecoin-inherited height 2,161,152; MWEB set to never activate | both set to never activate | Litecoin-inherited heights |
 | Version-bits window | 8,064 blocks (threshold 6,048) | 7,920 blocks (threshold 5,940) | 8,064 |
 | Service bits | no new bit | `NODE_RIN3` (bit 25), required for outbound peers | none |
-| Protocol version | 70019; minimum peer version 70018 from 840,000 | 70018; no floor | 70017 |
+| Protocol version | 70019; minimum peer version 70018 from 840,000 (70019 in 1.2.1) | 70018; no floor | 70017 |
 | `MAX_MONEY` | 168,000,000 RIN | 168,000,000 RIN | 168,000,000 RIN |
 | Test networks | testnet interval 2,100 (transition at 8,400); regtest and preview interval 210 (transition at 840); 60 s spacing | testnet and regtest interval 210, fork at height 840, regtest spacing 3,000 s | testnet interval 210,000; regtest interval 150 |
 

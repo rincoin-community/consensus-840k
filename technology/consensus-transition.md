@@ -1,25 +1,27 @@
 # Rincoin Height-840,000 Consensus Transition — Technical Specification
 
-Status: Specification of the rules of Rincoin Community Core 1.2.0, released 2026-10-11
-(Revision 6.1). Revision 6.1 leaves MWEB unactivated on mainnet ([§1](#1-what-changes-at-height-840000-and-what-does-not)). Revision 6.0 gives
+Status: Specification of the rules of Rincoin Community Core 1.2.0, released 2026-10-11 and in force
+on its chain since block 840,000 of 2026-11-30 (Revision 6.2). Revision 6.2 records the activation
+([§8](#8-release-status-and-safeguards)) and the peer protocol floor of 1.2.1
+([§7](#7-node-identity-and-peer-policy)); no consensus rule changed. Revision 6.1 leaves MWEB unactivated on mainnet ([§1](#1-what-changes-at-height-840000-and-what-does-not)). Revision 6.0 gives
 transaction replay protection the `SIGHASH_FORKID` form ([§5](#5-transaction-replay-protection-sighash_forkid));
 Revisions 5.0 and 5.1 appended a 16-byte identifier to the signature hash instead. Revision 4.0 of
 2026-08-16 described a mandatory coinbase-commitment design that is no longer planned.
 
-Date: 2026-09-26 (Revision 5.0: 2026-09-19; 5.1: 2026-09-20; 6.0: 2026-09-21); release status in §8 updated 2026-10-11
+Date: 2026-09-26 (Revision 5.0: 2026-09-19; 5.1: 2026-09-20; 6.0: 2026-09-21; 6.2: 2026-12-15)
 
 This document describes the rules that Rincoin Community Core 1.2.0 applies from mainnet block
 height 840,000, the reasoning behind each rule, and the exact compatibility consequences for
 other Rincoin software. It is written so that an independent implementer can reproduce the
-behavior. All rules and constants below are fixed as of 2026-09-19; test vectors that pin the
-constants will be published with the 1.2.0 source.
+behavior. All rules and constants below are fixed as of 2026-09-21; the test vectors that pin the
+constants are part of the 1.2.0 source (`src/test/s6b_*_tests.cpp`).
 
 **Preference: one common consensus, one chain.** Rincoin Community Forge selected the S6/b monetary
 scenario for its own implementation because it is the candidate with the widest achievable
-compatibility with other Rincoin software, and it will contact the maintainers of every known
-Rincoin implementation with the goal of aligning consensus and signature rules at height 840,000.
-No such agreement exists at the time of writing; this document describes Community Core's rules,
-not a network-wide agreement.
+compatibility with other Rincoin software, with the goal of aligning consensus and signature rules
+at height 840,000 across all known Rincoin implementations. No such agreement was reached before the
+height, and two chains continue from block 840,010 ([§8](#8-release-status-and-safeguards)). This
+document describes Community Core's rules, not a network-wide agreement.
 
 ## 1. What changes at height 840,000, and what does not
 
@@ -83,7 +85,7 @@ scaled.
 |---|---|---|---|---|
 | BIP34/65/66, CSV, SegWit | 26,500 | 265 | 26 | upstream regtest conventions (BIP34 500, BIP66 1,251, BIP65 1,351, CSV 432, SegWit from genesis) |
 | Dark Gravity Wave | 30,000 | 300 | 30 | disabled |
-| this transition (subsidy, `SIGHASH_FORKID`, activation-block coinbase rule), minimum peer version 70018 | 840,000 | 8,400 | 840 | 840 |
+| this transition (subsidy, `SIGHASH_FORKID`, activation-block coinbase rule), minimum peer version 70019 (70018 in 1.2.0) | 840,000 | 8,400 | 840 | 840 |
 | 2 RIN / 1 RIN / 0.6 RIN | 2,100,000 / 4,200,000 / 6,300,000 | 21,000 / 42,000 / 63,000 | 2,100 / 4,200 / 6,300 | 2,100 / 4,200 / 6,300 |
 | zero subsidy | 234,587,500 | 2,345,875 | 234,587 | 234,587 |
 | Taproot deployment start / timeout | 2,161,152 / 2,370,816 | 20,160 / 22,176 | 2,160 / 2,304 | always active |
@@ -369,13 +371,23 @@ Behavior and limits:
 
 Client identity is diagnostic only. Rincoin Community Core reports its name and version in the
 P2P subversion string and its protocol version in the version handshake; neither field carries
-branch identity, and neither is authentication. The existing per-height minimum peer protocol
-version schedule (70017 from genesis, 70018 from height 840,000 on mainnet) is a networking policy
-inherited from the 1.1 line: from 840,000, peers announcing a lower protocol version are
-disconnected. It does not affect block validity. Rincoin Community Core 1.2.0 advertises protocol
-version 70019 and the subversion `/RincoinCommunityCore:1.2.0/` (development builds add a comment
-such as `(dev.2)`); the version increase is diagnostic, the schedule above is unchanged, and no
-service bit is introduced.
+branch identity, and neither is authentication. Rincoin Community Core 1.2.0 and later advertise
+protocol version 70019; no service bit is introduced. The subversion is
+`/RincoinCommunityCore:1.2.0/` in 1.2.0 and `/RincoinCore:1.2.1/` in 1.2.1 (development builds add a
+comment such as `(dev.2)`).
+
+A per-height minimum peer protocol version, inherited from the 1.1 line, is a networking policy: from
+840,000, peers announcing a lower protocol version are disconnected. It does not affect block
+validity.
+
+| Release | below 840,000 | from 840,000 |
+|---|---|---|
+| 1.2.0 | 70017 | 70018 |
+| 1.2.1 | 70017 | 70019 |
+
+The 1.1.0 releases advertise 70018 and do not follow the rules of this document from 840,000 on.
+1.2.0 keeps connections to them; 1.2.1 raises the floor to 70019, the version of the 1.2 line, and
+disconnects them. The test networks use the same values from their own transition heights.
 
 ## 8. Release status and safeguards
 
@@ -391,8 +403,21 @@ service bit is introduced.
   testing-mode implementation: it contains the S6/b subsidy and an earlier form of replay
   protection, but also the superseded `RINF` commitment, synthetic test constants, a mainnet start
   guard and its own test suite. Its results apply to that branch only.
-- On 2026-10-11 the mainnet height was 774,346; at the block rate of the previous week block
-  840,000 is expected around 2026-12-01. This is an estimate.
+- **Activation.** Block 840,000 was mined with the block time 2026-11-30 01:33:25 UTC:
+  `000000000b4c4f740de46f07bf228043a99c5c344e230d2d4fdd3ff2584aacd6`. Blocks 840,000 to 840,009 are
+  common to the chain of Community Core 1.2.0 and the chain of Rincoin Core 1.1.0: they hold no
+  transaction except a coinbase of 4 RIN and are valid under both sets of rules. Block 840,010 of the
+  Community Core chain (`000000031c1c3b8017518e42e229583dc15ea943059435a8ae65431a8768a0bb`, block time
+  2026-11-30 01:47:13 UTC) is the first with an ordinary transaction, signed with `SIGHASH_FORKID` and
+  with transaction version 2. 1.1.0 requires the version "RIN3" there, and its chain continues with a
+  different block 840,010. This is the separation described in
+  [`replay-protection-comparison.md §4`](replay-protection-comparison.md#4-other-rule-differences-between-the-two-implementations).
+- **Rincoin Community Core 1.2.1** is prepared in
+  [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin), where development continues. The
+  consensus rules are those of 1.2.0. It raises the peer protocol floor ([§7](#7-node-identity-and-peer-policy)),
+  adds mainnet checkpoints that include blocks 840,000 and 840,010, and moves a data directory that
+  other software used past 840,000 to this chain at the first start. Executed tests are in
+  [`../verification/core-1.2.1/`](../verification/core-1.2.1/).
 
 ## 9. A future scheduled fork
 
@@ -416,8 +441,8 @@ validation and reindexing of earlier blocks keep working. No second activation i
 
 ## 11. Reviewing this specification
 
-Consensus-critical claims should be checked against the 1.2.0 source and its test vectors once
-published, and against the S6/b specification's frozen subsidy vectors in
+Consensus-critical claims should be checked against the 1.2.0 source and its test vectors,
+and against the S6/b specification's frozen subsidy vectors in
 [`../analysis/data/`](../analysis/data/). Report defects with the affected height, the expected
 and actual behavior, and reproduction steps through the routes in the
 [coordination notice](../coordination-notice.md). Participating in review does not imply support

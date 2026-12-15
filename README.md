@@ -2,10 +2,36 @@
 
 This repository is the public discussion and documentation space for Rincoin's consensus
 transition at block height 840,000. It holds the monetary review, the candidate documents, the
-technical specification that Rincoin Community Core 1.2.0 implements, and testing evidence. The
-first preference remains a common consensus and one chain.
+technical specification that Rincoin Community Core 1.2.0 implements, and testing evidence.
 
-## Current status (2026-09-21)
+## Outcome (2026-12-15)
+
+This repository is the record of the transition at height 840,000.
+
+- **The transition took place on 2026-11-30.** Block 840,000 has the block time 01:33:25 UTC
+  (`000000000b4c4f740de46f07bf228043a99c5c344e230d2d4fdd3ff2584aacd6`). Rincoin Community Core 1.2.0
+  has applied the S6/b schedule and the `SIGHASH_FORKID` replay protection since that block.
+- **Two chains continue.** The chain of Community Core 1.2.0 and the chain of Rincoin Core 1.1.0 share
+  the blocks up to 840,009 and differ from block 840,010 on, the first one with an ordinary transaction
+  ([details](technology/consensus-transition.md#8-release-status-and-safeguards)). To see which chain a
+  node is on, compare `getblockhash 840010` with
+  `000000031c1c3b8017518e42e229583dc15ea943059435a8ae65431a8768a0bb`, the block of the chain described
+  here.
+- **Final whitepaper:** [`Rincoin_Whitepaper.pdf`](analysis/Rincoin_Whitepaper.pdf)
+  ([`.qmd` source](analysis/Rincoin_Whitepaper.qmd)), version 2.0, describes Rincoin under the rules now in
+  force on this chain.
+- **Development continues in [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin).** Rincoin
+  Community Core 1.2.0 was merged there on 2026-12-15. Version 1.2.1 is prepared there. It keeps the
+  consensus rules of 1.2.0, raises the minimum peer protocol version from 840,000 from 70018 to 70019, and
+  moves a node that ran other software past the height to this chain by itself
+  ([tests](verification/core-1.2.1/)).
+
+The release of 1.2.1 closes this phase. After it the repository will be archived and stay available for
+reading.
+
+## Status before the height (2026-09-21, historical)
+
+Kept as published, with the releases of October 2026 added at the time.
 
 - **Rincoin Community Forge has selected the S6/b scenario** (bounded, height-only customized
   halving: 4 / 2 / 1 / 0.6 RIN from heights 840,000 / 2,100,000 / 4,200,000 / 6,300,000, zero from
@@ -76,10 +102,11 @@ what is mechanically changing.
 ### How do we know it works? (testing evidence)
 
 - **[`verification/`](verification/)** — testing evidence. The evidence published so far
-  (August–September 2026) covers the *testing-mode* implementations of the three candidates,
-  including the now-withdrawn coinbase commitment; it is kept as historical evidence for those
-  branches. Evidence for Rincoin Community Core 1.2.0 will be added when the build exists and the
-  tests have actually been run.
+  (August–September 2026) in the scenario annexes covers the *testing-mode* implementations of the
+  three candidates, including the now-withdrawn coinbase commitment; it is kept as historical evidence
+  for those branches. The evidence for Rincoin Community Core 1.2.0 is in
+  [`verification/core-1.2.0-dev.2/`](verification/core-1.2.0-dev.2/), and for the changes of 1.2.1 in
+  [`verification/core-1.2.1/`](verification/core-1.2.1/).
 
 ## Candidate documents for the three preselected scenarios (August 2026)
 
@@ -92,7 +119,7 @@ the S1 and S5/b documents remain available as the record of the review.
 | --- | --- | --- | --- | --- |
 | **S1** — 1/20 reduction, no floor | Recursive 19/20 rule per epoch (nominally −5%) with integer-floor rounding, epoch length unchanged at 210,000 blocks (~5 months); no floor and no tail; permits at most ≈44,624,993 RIN | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S1_Candidate.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S1_Candidate.qmd) | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S1_Consensus_Change_Specification.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S1_Consensus_Change_Specification.qmd) | not selected; historical testing evidence in [`verification/S1_Consensus_Testing_Summary`](verification/S1_Consensus_Testing_Summary.qmd) |
 | **S5/b** — extended epoch, phase-aligned to 630,000 | Epoch prolonged 10× to 2,100,000 blocks (~4 years) with the new epoch starting from height 630,000; subsidy stays 6.25 RIN through height 2,729,999, then binary halving; no floor and no tail; permits at most ≈44,624,999 RIN | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S5B_Candidate.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S5B_Candidate.qmd) | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S5B_Consensus_Change_Specification.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S5B_Consensus_Change_Specification.qmd) | not selected; historical testing evidence in [`verification/S5B_Consensus_Testing_Summary`](verification/S5B_Consensus_Testing_Summary.qmd) |
-| **S6/b** — bounded Customized Halving, study scenario II | Customized Halving per Tokino's study: 4 RIN from 840,000, 2 RIN from 2,100,000, 1 RIN from 4,200,000, 0.6 RIN from 6,300,000, zero from 234,587,500; permits exactly 168,000,000 RIN | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S6B_Candidate.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S6B_Candidate.qmd) | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S6B_Consensus_Change_Specification.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S6B_Consensus_Change_Specification.qmd) | **selected (2026-09-19)**; historical testing-mode evidence in [`verification/S6B_Consensus_Testing_Summary`](verification/S6B_Consensus_Testing_Summary.qmd); 1.2.0 evidence to follow |
+| **S6/b** — bounded Customized Halving, study scenario II | Customized Halving per Tokino's study: 4 RIN from 840,000, 2 RIN from 2,100,000, 1 RIN from 4,200,000, 0.6 RIN from 6,300,000, zero from 234,587,500; permits exactly 168,000,000 RIN | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S6B_Candidate.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_Whitepaper_S6B_Candidate.qmd) | [PDF](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S6B_Consensus_Change_Specification.pdf) · [QMD](https://github.com/rincoin-community/consensus-840k/blob/main/analysis/Rincoin_840k_S6B_Consensus_Change_Specification.qmd) | **selected (2026-09-19)**; historical testing-mode evidence in [`verification/S6B_Consensus_Testing_Summary`](verification/S6B_Consensus_Testing_Summary.qmd); evidence for 1.2.0 in [`verification/core-1.2.0-dev.2/`](verification/core-1.2.0-dev.2/); final whitepaper: [`Rincoin_Whitepaper.pdf`](analysis/Rincoin_Whitepaper.pdf) |
 
 All subsidy values are maximum permitted block subsidies in integer base units. The schedules are
 height-only: they never use issued, circulating, spendable, lost, or burned supply as a consensus
@@ -130,7 +157,8 @@ two older Rincoin releases (`v1.1.0`, `v1.0.1`) and an independently developed f
 commits recorded in `verification/`) are evidence for those branches at those commits. They are
 **not** evidence for Rincoin Community Core 1.2.0, which drops the coinbase commitment, uses final
 rather than synthetic identifier constants, adds the block-840,000 condition and the mempool
-boundary handling, and will be published with its own evidence. Full details, exact commit hashes,
+boundary handling, and has its own evidence in
+[`verification/core-1.2.0-dev.2/`](verification/core-1.2.0-dev.2/). Full details, exact commit hashes,
 and reproduction commands for the historical runs are in each scenario's `verification/` annex.
 
 ## Participate
@@ -156,7 +184,8 @@ historical).
   August 2026 assessment of the external RIP-0002/RIP-0009 proposals
   (`response-to-rip-0009.md`). Starts with a brief for pool, exchange, wallet, and mining-software
   integrators.
-- [`analysis/`](analysis/) contains the public review package (August 2026):
+- [`analysis/`](analysis/) contains the final whitepaper (`Rincoin_Whitepaper.*`, December 2026) and the
+  public review package (August 2026):
   - `Rincoin_Monetary_Review_Summary.*` and `Rincoin_Monetary_Scenario_Analysis.*`
     — the summary and the full analysis, as `.qmd` source and rendered `.pdf`.
   - `Rincoin_Whitepaper_{S1,S5B,S6B}_Candidate.*` — the three whitepaper drafts.
@@ -186,8 +215,8 @@ historical).
   candidates, a summary document (`S1_`, `S5B_`, `S6B_Consensus_Testing_Summary.*`) and an annex
   (`S1/`, `S5B/`, `S6B/`) with the acceptance matrix, test-vector catalog, unit- and
   functional-test results, exact binary/commit provenance, and the list of what was not covered.
-  All of it describes the August–September testing-mode branches. Evidence for 1.2.0 will be added
-  separately.
+  They describe the August–September testing-mode branches. `core-1.2.0-dev.2/` and `core-1.2.1/` hold
+  the evidence for Rincoin Community Core 1.2.0 and 1.2.1.
 
 ## Reproducing the documents
 

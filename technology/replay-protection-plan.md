@@ -2,6 +2,10 @@
 
 Status: Plan and status document, updated 2026-09-21 (first draft 2026-08-16)
 
+> **Note (2026-12-15).** Kept as published. The plan was carried out with the release of 1.2.0 on
+> 2026-10-11, and the rule is in force since block 840,000 of 2026-11-30. Only the follow-up track at
+> the end is still open.
+
 This is the schedule and scope document for the transaction-replay-protection design specified in
 [`consensus-transition.md §5`](consensus-transition.md#5-transaction-replay-protection-sighash_forkid):
 a fork ID in the signature hash, in the `SIGHASH_FORKID` form of Bitcoin Cash and Bitcoin Gold,
