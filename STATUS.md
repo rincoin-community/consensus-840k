@@ -1,6 +1,6 @@
 # Current status
 
-Updated 2026-12-15.
+Updated 2026-12-16.
 
 - [x] Coordination invitation: published (2026-08-01)
 - [x] Economic study summary: first publication (2026-08-02)
@@ -23,7 +23,9 @@ Updated 2026-12-15.
 - [x] Coordination with other implementations: no common rules were agreed before the height
 - [x] Block 840,000: mined 2026-11-30 01:33:25 UTC (block time), `000000000b4c4f740de46f07bf228043a99c5c344e230d2d4fdd3ff2584aacd6`; the chains of Community Core 1.2.0 and of Rincoin Core 1.1.0 differ from block 840,010 on ([`§8`](technology/consensus-transition.md#8-release-status-and-safeguards))
 - [x] Rincoin Community Core 1.2.0 merged into [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin) (2026-12-15), where development continues
-- [x] Final whitepaper, version 2.0: published 2026-12-15 ([`analysis/Rincoin_Whitepaper.pdf`](analysis/Rincoin_Whitepaper.pdf))
+- [x] Final whitepaper in English: published 2026-12-15 ([`analysis/Rincoin_Whitepaper.pdf`](analysis/Rincoin_Whitepaper.pdf))
+- [x] Japanese version added to the whitepaper (version 2.1), as a machine translation
+- [ ] Japanese version of the whitepaper reviewed
 - [x] Tests of the changes for 1.2.1, among them the switch from the chain of 1.1.0: [`verification/core-1.2.1/`](verification/core-1.2.1/)
 - [ ] Release of `v1.2.1` from Rin-coin/rincoin: minimum peer protocol version 70019 from height 840,000, same consensus rules
 - [ ] Archiving of this repository, after that release

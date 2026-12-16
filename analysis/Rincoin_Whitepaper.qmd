@@ -1,29 +1,51 @@
 ---
-title: "Rincoin Whitepaper"
-subtitle: "The Rules of Rincoin Community Core 1.2"
+title: "Rincoin ホワイトペーパー / Rincoin Whitepaper"
+subtitle: "Rincoin Community Core 1.2 のルール / The Rules of Rincoin Community Core 1.2"
 author: "Rincoin Community Forge"
 date: "2026-12-15"
-document-version: "2.0"
+document-version: "2.1"
 status: "Final"
+from: markdown+east_asian_line_breaks
 format:
   pdf:
+    pdf-engine: lualatex
     toc: true
+    toc-title: "目次 / Contents"
     number-sections: true
     colorlinks: true
 geometry: "a4paper,margin=1.5in,portrait"
 header-includes:
   - '\titlehead{\centering\includegraphics[width=2.4in]{includes/assets/rincoin.png}}'
+  - '\usepackage[match]{luatexja-fontspec}'
+  - '\setmainjfont{HaranoAjiMincho-Regular.otf}[BoldFont=HaranoAjiGothic-Medium.otf]'
+  - '\setsansjfont{HaranoAjiGothic-Medium.otf}[BoldFont=HaranoAjiGothic-Bold.otf]'
+  - '\setmonojfont{HaranoAjiGothic-Regular.otf}'
+  - '\definecolor{entext}{gray}{0.28}'
+  - '\newenvironment{entext}{\par\nopagebreak\vspace{-0.35\parskip}\color{entext}}{\par\vspace{0.35\baselineskip}}'
+  - '\usepackage{needspace}'
+  - '\AtBeginEnvironment{longtable}{\footnotesize\renewcommand{\arraystretch}{1.15}}'
+filters:
+  - includes/bilingual.lua
 license: "CC-BY-4.0"
 bibliography: references.bib
 csl: chicago-author-date.csl
 link-citations: true
 ---
 
-::: {.callout-note}
-## About this document
+```{=latex}
+\vspace{\baselineskip}
+```
 
-**Document version 2.0**
+:::: {.callout-note}
+## この文書について / About this document
 
+**文書バージョン / Document version 2.1**
+
+本ホワイトペーパーは、S6/b 発行スケジュールに基づく Rincoin を記述する。このスケジュールは
+Rincoin Community Core 1.2 に実装され、同ソフトウェアのチェーンでは2026年11月30日のブロック
+840,000 から有効である。この高さ以降、別の実装は異なるルールに従い、独自のチェーンを続けている。本書はそのチェーンを扱わない。2026年8月7日付のバージョン 1.0（S6/b 候補）は議論用の草案であり、同じリポジトリに変更せず保存されている。
+
+::: {.en}
 This whitepaper describes Rincoin under the S6/b monetary schedule as
 implemented by Rincoin Community Core 1.2 and in force on its chain since block
 840,000 of 2026-11-30. Another implementation follows different rules from that
@@ -32,58 +54,131 @@ of 2026-08-07, the S6/b candidate, was a discussion draft and is kept unchanged
 in the same repository.
 :::
 
-# Abstract {.unnumbered}
+**日本語版は機械翻訳による草稿で、確認待ちである。** 日本語版と英語版の内容が異なる場合は、英語版を優先する。
 
+::: {.en}
+**The Japanese version is a machine translation awaiting review.** Where the two
+versions differ, the English version applies.
+:::
+::::
+
+# 概要 / Abstract {.unnumbered}
+
+Rincoin は、プルーフ・オブ・ワークによって保護される、分散型のレイヤー1 UTXO 暗号通貨である。利用者による直接の所有と独立した検証に、60秒の目標ブロック間隔、メモリハードなプルーフ・オブ・ワーク関数 RinHash、Dark Gravity Wave v3 による難易度調整を組み合わせている。発行ルールは決定論的であり、ブロック補助金（新規発行分）の上限はブロック高だけで決まる。
+
+::: {.en}
 Rincoin is a decentralized Layer-1 UTXO cryptocurrency secured by proof of
 work. It combines direct ownership and independent validation with a 60-second
 target block interval, the memory-hard RinHash proof-of-work construction, and
 Dark Gravity Wave v3 difficulty adjustment. Its monetary rule is deterministic:
 the maximum permitted block subsidy depends only on block height.
+:::
 
+Rincoin は、50 RIN のブロック補助金と、210,000 ブロックごとの報酬期間で始まった。最初の4期間には、従来の半減ルールがそのまま適用される。ブロック高 840,000 からの補助金の上限は 4 RIN であり、2,100,000 から 2 RIN、4,200,000 から 1 RIN、6,300,000 から 234,587,499 までは 0.6 RIN となる。234,587,500 以降はゼロである。ブロック高だけに基づくこの計算済みスケジュールで発行できる総量は、ちょうど 168,000,000 RIN である。
+
+::: {.en}
 {{< include includes/whitepaper/S6B_abstract_monetary.qmd >}}
+:::
 
+ブロック高 840,000 以降、トランザクションの署名は、フォークID 840 を含むリプレイ保護付きの署名ハッシュによって、このチェーンに結び付けられる。
+
+::: {.en}
 From height 840,000, transaction signatures are bound to this chain by a
 replay-protected signature hash with the fork ID 840.
+:::
 
+最初の RinCoin ホワイトペーパーに記載されているとおり、プレマインも開発者税もない
+[@rincoinWhitepaper2025]。ネットワークの運用は、独立して検証を行うノード、マイナー、ウォレット、各種サービスが、互換性のあるソフトウェアを選ぶことに依存している。
+
+::: {.en}
 The network has no premine or developer tax, as stated in the original RinCoin
 whitepaper [@rincoinWhitepaper2025]. Its operation depends on independently
 validating nodes, miners, wallets, and services choosing compatible software.
+:::
 
 # Rincoin
 
+Rincoin は、直接の決済と自己管理のための、プルーフ・オブ・ワーク型のデジタル通貨である。独立したフルノードがトランザクションとブロックを検証する。マイナーは、累積作業量が最大の有効なチェーンを延長することで、トランザクションの順序を決める [@rincoinCore2026deployed]。
+
+::: {.en}
 Rincoin is a proof-of-work digital currency for direct settlement and
 self-custody. Independent full nodes validate transactions and blocks; miners
 order transactions by extending the valid chain with the greatest cumulative
 work [@rincoinCore2026deployed].
+:::
 
+その設計は、1分の目標ブロック間隔、メモリハードなプルーフ・オブ・ワーク関数、有限で予測可能な発行を組み合わせている。簡潔なベースレイヤー、透明な検証ルール、オープンソースソフトウェア、利用者自身による秘密鍵の管理を重視する。
+
+::: {.en}
 The design combines one-minute target blocks with a memory-hard proof-of-work
 function and finite, predictable issuance. It favors a compact base layer,
 transparent validation rules, open-source software, and direct control of
 private keys.
+:::
 
-{{< include includes/whitepaper/S6B_parameter_table.qmd >}}
+```{=latex}
+\needspace{12\baselineskip}
+```
 
-# Ledger and Transactions
+| 項目 | [Parameter]{.en} | 値 / Value |
+| :---------- | :---------- | :--------- |
+| 台帳モデル | [Ledger model]{.en} | レイヤー1 UTXO / [Layer-1 UTXO]{.en} |
+| コンセンサス方式 | [Consensus mechanism]{.en} | プルーフ・オブ・ワーク / [Proof of work]{.en} |
+| プルーフ・オブ・ワーク関数 | [Proof-of-work function]{.en} | RinHash |
+| RinHash の構成 | [RinHash construction]{.en} | BLAKE3 → Argon2d → SHA3-256 |
+| 難易度調整 | [Difficulty adjustment]{.en} | Dark Gravity Wave v3 |
+| 目標ブロック間隔 | [Target block interval]{.en} | 60秒 / [60 seconds]{.en} |
+| 当初のブロック補助金 | [Initial block subsidy]{.en} | 50 RIN |
+| 従来の報酬期間 | [Historical reward epoch]{.en} | 210,000 ブロック / [210,000 blocks]{.en} |
+| ブロック 0～839,999 | [Blocks 0-839,999]{.en} | 整数演算による半減（名目50%）。最小単位未満は切り捨て / [Binary integer halving, nominally 50%, with base-unit floor rounding]{.en} |
+| ブロック 840,000～2,099,999 | [Blocks 840,000-2,099,999]{.en} | 4.00000000 RIN |
+| ブロック 2,100,000～4,199,999 | [Blocks 2,100,000-4,199,999]{.en} | 2.00000000 RIN |
+| ブロック 4,200,000～6,299,999 | [Blocks 4,200,000-6,299,999]{.en} | 1.00000000 RIN |
+| ブロック 6,300,000～234,587,499 | [Blocks 6,300,000-234,587,499]{.en} | 0.60000000 RIN |
+| ブロック 234,587,500 以降 | [Blocks 234,587,500 and later]{.en} | 0 RIN |
+| 請求されなかった補助金 | [Underclaimed subsidy]{.en} | 再発行されない。発行終了の高さは変わらない / [Not reissued; terminal height unchanged]{.en} |
+| スケジュール上の最大発行量 | [Maximum scheduled issuance]{.en} | 168,000,000.00000000 RIN |
+| 最初のホワイトペーパーに記載された上限 | [Historical upper bound stated in the original whitepaper]{.en} | 168,000,000 RIN |
+| プレマイン | [Premine]{.en} | 最初のホワイトペーパーに「なし」と記載 / [None stated in the original whitepaper]{.en} |
+| 開発者税 | [Developer tax]{.en} | 最初のホワイトペーパーに「なし」と記載 / [None stated in the original whitepaper]{.en} |
 
+# 台帳とトランザクション / Ledger and Transactions
+
+Rincoin のトランザクションは、既存の未使用トランザクションアウトプット（UTXO）を消費し、新しいアウトプットを作成する。支払う権限は、適用される署名ルールとスクリプトルールによって判定される。ブロックの検証時に、フルノードは、参照されたインプットが利用可能であることと、金額の整合性を確認し、インプットのスクリプトを検査したうえで、UTXO セットを更新する [@rincoinCore2026deployed]。
+
+::: {.en}
 Rincoin transactions consume existing unspent transaction outputs and create
 new outputs. Spending authority is evaluated under the applicable signature and
 script rules. During block validation, full nodes verify that referenced inputs
 are available and value-conserving and perform input-script checks before
 updating the UTXO set [@rincoinCore2026deployed].
+:::
 
+各ブロックにはコインベーストランザクションが1つ含まれる。請求できる額は、ブロック高に応じた補助金とトランザクション手数料の合計までである。手数料は既存の RIN がマイナーに移るもので、新規発行ではない。マイナーの請求額が補助金の上限より少ない場合、その差額は再発行されない
+[@rincoinCore2026deployed]。ブロック 840,000 だけは、[上限と同額を請求する必要があった](#sec-transition)。
+
+::: {.en}
 Each block contains a coinbase transaction that may claim no more than the
 height-dependent subsidy plus transaction fees. Fees transfer existing RIN to
 miners and are not new issuance. If a miner claims less than the maximum
 permitted subsidy, the difference is not reissued
 [@rincoinCore2026deployed]. Block 840,000 alone had to
 [claim the exact maximum](#sec-transition).
+:::
 
+Segregated Witness（SegWit）は有効である。Taproot は Litecoin から引き継いだ導入スケジュールのままで、ブロック高 2,161,152 から始まる。Mimblewimble Extension Blocks（MWEB）は、メインネットでは有効化されていない。
+
+::: {.en}
 Segregated Witness is active. Taproot keeps the deployment schedule inherited
 from Litecoin, which starts at height 2,161,152. Mimblewimble Extension Blocks
 (MWEB) are not activated on mainnet.
+:::
 
-# Blocks, Proof of Work and Difficulty
+# ブロック、プルーフ・オブ・ワーク、難易度 / Blocks, Proof of Work and Difficulty
 
+マイナーは有効なトランザクションを集めて候補ブロックを作り、プルーフ・オブ・ワークのハッシュが現在のターゲットを満たすヘッダーを探す。RinHash は BLAKE3、Argon2d、SHA3-256 を組み合わせている。メモリハードな段階は、単純なハッシュだけのプルーフ・オブ・ワークに比べて、専用ハードウェアに特化するコストを高めることを目的とする。この耐性はパラメータに依存し、CPU、GPU、FPGA、ASIC の採算性が等しいことを恒久的に保証するものではない [@rincoinCore2026deployed]。
+
+::: {.en}
 Miners assemble valid transactions into candidate blocks and search for a
 header whose proof-of-work hash satisfies the current target. RinHash combines
 BLAKE3, Argon2d, and SHA3-256. Its memory-hard stage is intended to increase the
@@ -91,109 +186,203 @@ cost of fixed-function specialization compared with simple hash-only
 proof-of-work designs. This resistance depends on the parameters and is not a
 permanent guarantee of equal CPU, GPU, FPGA, or ASIC economics
 [@rincoinCore2026deployed].
+:::
 
+Rincoin は60秒に1ブロックを目標とする。Dark Gravity Wave v3 は、直近のブロックの履歴から難易度を調整し、ネットワークがハッシュレートの変化に対応できるようにする。難易度調整が決めるのは、有効なブロックに必要な作業量であり、補助金のスケジュールは変わらない [@rincoinCore2026deployed]。
+
+::: {.en}
 Rincoin targets one block every 60 seconds. Dark Gravity Wave v3 adjusts
 difficulty from recent block history so that the network can respond to changes
 in available hashrate. Difficulty adjustment governs the work required for a
 valid block; it does not alter the subsidy schedule
 [@rincoinCore2026deployed].
+:::
 
+ノードは、有効な履歴の中から、累積作業量によって1つを選ぶ。ブロック数が多いチェーンでも、累積作業量が少なければ、必ずしも選ばれない。
+
+::: {.en}
 Nodes choose among valid histories by cumulative proof of work. A chain with
 more blocks is not necessarily preferred if it represents less accumulated
 work.
+:::
 
-{{< include includes/whitepaper/S6B_monetary_policy.qmd >}}
+# 発行政策 / Monetary Policy
 
-# The Transition at Height 840,000 {#sec-transition}
+補助金の上限は、最小単位の整数で計算される、ブロック高の決定論的な関数である。1 RIN は
+100,000,000 最小単位に等しい。市場の状態、流通量、実際の発行量は、いずれも入力に使われない
+[@rincoinCore2026deployed]。
 
+::: {.en}
+The maximum permitted subsidy is a deterministic function of block height using integer base units, where one RIN is 100,000,000 base units. No market, circulating-supply, or actual-issued-supply state is an input [@rincoinCore2026deployed].
+:::
+
+ブロック高 840,000 未満のブロックには、従来の半減ルールが適用される。補助金の上限は、最小単位で、ブロック高 840,000～2,099,999 では 400,000,000、2,100,000～4,199,999 では 200,000,000、4,200,000～6,299,999 では 100,000,000、6,300,000～234,587,499 では 60,000,000 である。234,587,500 以降はゼロである。
+
+::: {.en}
+Blocks below height 840,000 retain the deployed binary-halving rule. The maximum subsidy is 400,000,000 base units for heights 840,000 through 2,099,999; 200,000,000 for heights 2,100,000 through 4,199,999; 100,000,000 for heights 4,200,000 through 6,299,999; and 60,000,000 for heights 6,300,000 through 234,587,499. It is zero from height 234,587,500.
+:::
+
+発行が終了する高さは、従来のスケジュールと、スケジュール上の最大発行量であるちょうど
+168,000,000 RIN から、あらかじめ計算されている。請求されなかった補助金は再発行されず、最後の段階を延長することもない。実際に発行された量、流通量、紛失、焼却、または長期間動いていない量は、その後の補助金に影響しない。
+
+::: {.en}
+The terminal height is precomputed from the deployed historical schedule and the exact 168,000,000 RIN maximum-scheduled-issuance ceiling. Underclaimed subsidy is not reissued and cannot extend the final phase. Actual issued, circulating, lost, burned, or dormant supply does not affect a later subsidy.
+:::
+
+これは Customized Halving のシナリオ II を、上限のある形で決定論的に解釈したものである。同研究のガバナンスに関する緊急時対応と、上限のない別の実装スナップショットは含まない。ブロック高 840,000 の変更はハードフォークとなるコンセンサスの変更であり、それ以前のすべての有効なブロック、UTXO、残高、所有権は維持される。
+
+::: {.en}
+This is a deterministic bounded interpretation of Customized Halving Scenario II. It does not incorporate the study's governance contingency or the separate unbounded implementation snapshot. The change at height 840,000 is a hard-fork consensus change and preserves all valid earlier blocks, UTXOs, balances, and ownership claims.
+:::
+
+# ブロック高 840,000 での移行 / The Transition at Height 840,000 {#sec-transition}
+
+ブロック高 840,000 で、3つのコンセンサスルールが変わった。いずれも、検証対象のブロックの高さによって適用される。正確な定義は技術仕様書にある [@rincoinTransitionSpec2026]。
+
+::: {.en}
 Three consensus rules changed at height 840,000. Each is applied by the height
 of the block being validated. The exact definitions are in the technical
 specification [@rincoinTransitionSpec2026].
+:::
 
+**補助金。** ブロック補助金の上限は、上記の S6/b スケジュールに従い、4 RIN から始まる。
+
+::: {.en}
 **Subsidy.** The maximum block subsidy follows the S6/b schedule above, starting
 with 4 RIN.
+:::
 
+**ブロック 840,000 での正確な請求額。** このブロックに限り、コインベースは全額を請求する必要があった。
+
+::: {.en}
 **Exact claim in block 840,000.** In this single block the coinbase had to claim
 the full amount,
+:::
 
 $$
-C = F + 4\ \mathrm{RIN},
+C = F + 4\ \mathrm{RIN}
 $$
 
+ここで $C$ はコインベースのアウトプットの合計、$F$ はトランザクション手数料の合計である。以前のルールでは、この高さで認められるのは最大で 3.125 RIN と手数料の合計なので、以前のルールを適用するソフトウェアはこのブロックを拒否する。ほかのすべての高さでは、請求額には上限だけがある。
+
+::: {.en}
 where $C$ is the sum of the coinbase outputs and $F$ the sum of the transaction
 fees. The previous rules permit at most 3.125 RIN plus fees at this height, so
 software that applies them rejects the block. At every other height the claim
 is only limited from above.
+:::
 
+**リプレイ保護。** SegWit 以前のインプットと SegWit バージョン0のインプットの署名は、フラグ
+`SIGHASH_FORKID`（`0x40`）を設定し、ハッシュタイプにフォークID 840 を含む BIP143 のダイジェストに署名する。これは Bitcoin Cash と Bitcoin Gold で使われている形式である。以前のルールで作られた署名はブロック高 840,000 以降では無効であり、新しいルールで作られた署名は以前のルールでは無効である。
+
+::: {.en}
 **Replay protection.** Signatures of pre-SegWit and SegWit version 0 inputs set
 the flag `SIGHASH_FORKID` (`0x40`) and sign the BIP143 digest, in which the hash
 type carries the fork ID 840. This is the form used by Bitcoin Cash and Bitcoin
 Gold. A signature made under the earlier rules is invalid from height 840,000
 on, and a signature made under the new rules is invalid under the earlier ones.
+:::
 
-| Constant | Value |
-| :--- | :--- |
-| Transition height | 840,000 |
-| Signature hash flag | `SIGHASH_FORKID` = `0x40` |
-| Fork ID | 840 (`0x000348`) |
-| Flag and fork ID as one number | `0x00034840` |
-| End of a `SIGHASH_ALL` preimage | `41 48 03 00` |
+| 定数 | [Constant]{.en} | 値 / Value |
+| :---------- | :---------- | :--------- |
+| 移行の高さ | [Transition height]{.en} | 840,000 |
+| 署名ハッシュのフラグ | [Signature hash flag]{.en} | `SIGHASH_FORKID` = `0x40` |
+| フォークID | [Fork ID]{.en} | 840 (`0x000348`) |
+| フラグとフォークIDを1つの数値にしたもの | [Flag and fork ID as one number]{.en} | `0x00034840` |
+| `SIGHASH_ALL` のプリイメージの末尾 | [End of a `SIGHASH_ALL` preimage]{.en} | `41 48 03 00` |
 
+コインベースに特別な目印は必要なく、トランザクションのバージョンは通常の意味のままである。この高さより前の有効なブロック、残高、所有権は影響を受けない。
+
+::: {.en}
 No marker is required in the coinbase, and the transaction version keeps its
 ordinary meaning. Valid blocks, balances, and ownership from before the height
 are unaffected.
+:::
 
-## Record of the transition
+## 移行の記録 / Record of the transition
 
-| Date (UTC) | Event |
-| :--- | :------- |
-| 2026-09-19 | S6/b selected for Rincoin Community Core |
-| 2026-09-21 | Replay protection fixed in its final form |
-| 2026-10-11 | Rincoin Community Core 1.2.0 released [@rincoinCommunityCore2026] |
-| 2026-11-30 01:33:25 | Block 840,000 |
-| 2026-11-30 01:47:13 | Block 840,010, the first block that differs from the chain of Rincoin Core 1.1.0 |
+| 日時 / Date (UTC) | 出来事 | [Event]{.en} |
+| :----- | :-------- | :-------- |
+| 2026-09-19 | Rincoin Community Core に S6/b を選定 | [S6/b selected for Rincoin Community Core]{.en} |
+| 2026-09-21 | リプレイ保護の最終形を確定 | [Replay protection fixed in its final form]{.en} |
+| 2026-10-11 | Rincoin Community Core 1.2.0 を公開 | [Rincoin Community Core 1.2.0 released]{.en} [@rincoinCommunityCore2026] |
+| 2026-11-30 01:33:25 | ブロック 840,000 | [Block 840,000]{.en} |
+| 2026-11-30 01:47:13 | ブロック 840,010。Rincoin Core 1.1.0 のチェーンと異なる最初のブロック | [Block 840,010, the first block that differs from the chain of Rincoin Core 1.1.0]{.en} |
 
+2つのブロックの時刻は、ブロックに記録された時刻である。ブロック 840,000～840,009 は両方のチェーンに共通である。ブロック 840,010 は、通常のトランザクションを含む最初のブロックである。本書が扱うチェーンのハッシュは次のとおりである。
+
+::: {.en}
 The times of the two blocks are their block times. Blocks 840,000 to 840,009 are
 common to both chains; block 840,010 is the first one with an ordinary
 transaction. The hashes on the chain described here are:
+:::
 
-| Height | Block hash |
-| :--- | :-------------- |
+| ブロック高 / Height | ブロックハッシュ / Block hash |
+| :----- | :------------- |
 | 840,000 | `000000000b4c4f740de46f07bf228043 a99c5c344e230d2d4fdd3ff2584aacd6` |
 | 840,010 | `000000031c1c3b8017518e42e229583d c15ea943059435a8ae65431a8768a0bb` |
 
-# Mining Incentives and Network Security
+# マイニングのインセンティブとネットワークの安全性 / Mining Incentives and Network Security
 
+マイナーの収入は、ブロック補助金とトランザクション手数料からなる。その経済的価値は、RIN の価格、利用可能な流動性、手数料の需要、ハードウェアの効率、電力コスト、マイナー間の競争によって決まる。
+
+::: {.en}
 Miner revenue consists of block subsidy and transaction fees. Its economic
 value depends on the RIN price, usable liquidity, fee demand, hardware
 efficiency, energy cost, and competition among miners.
+:::
 
+ブロック高 840,000 以降のスケジュールでは、補助金の上限が移行時に 6.25 RIN から 4 RIN に下がり、その後はあらかじめ決められた 2、1、0.6 RIN の段階に進む。最後の段階は、計算済みの高さ 234,587,500 で終わる。これらのルールはコインベースによる発行の上限を定めるが、ハッシュレート、市場価値、手数料、ネットワークの安全性が安定することを保証しない。
+
+::: {.en}
 {{< include includes/whitepaper/S6B_mining_transition.qmd >}}
+:::
 
+補助金が減るにつれて、安全性は、トランザクション手数料、コインの価値、効率的なマイニング、そして独立した運用者がネットワークを支える意思に、より大きく依存するようになる。名目上の報酬だけでは、分散性、流動性、チェーンの再編成への耐性は保証できない。
+
+::: {.en}
 As subsidy declines, security depends increasingly on transaction fees, coin
 value, efficient mining, and the willingness of independent operators to
 support the network. A nominal reward alone cannot ensure decentralization,
 liquidity, or resistance to reorganization.
+:::
 
-# Network Operation and Protocol Evolution
+# ネットワークの運用とプロトコルの発展 / Network Operation and Protocol Evolution
 
+Rincoin は、互換性のあるルールを使う、独立した検証ノード、マイナー、ウォレット、取引所、エクスプローラー、その他のサービスによって運用される。検証ノードはそれぞれ、自ら選んで実行するソフトウェアに実装されたコンセンサスルールを、独立して適用する。
+
+::: {.en}
 Rincoin operates through independently validating nodes, miners, wallets,
 exchanges, explorers, and other services using compatible rules. Validating
 nodes independently enforce the consensus rules implemented by the software
 they choose to run.
+:::
 
+1.2 系のノードは、プロトコルバージョン 70019 を通知する。また、最低バージョンに満たないピアを拒否する。最低バージョンは、移行までは 70017 である。ブロック高 840,000 以降は、バージョン 1.2.0 では
+70018、バージョン 1.2.1 からは 70019 であり、これにより 1.2.1 のノードは 1.2 系のピアとだけ接続する。これはネットワーク接続の方針であり、ブロックの有効性には影響しない。
+
+::: {.en}
 Nodes of the 1.2 line announce protocol version 70019. They refuse peers below
 a minimum version, which is 70017 up to the transition. From height 840,000 it
-is 70018 in version 1.2.0 and 70019 from version 1.2.1 on, so that a node
+is 70018 in version 1.2.0 and 70019 from version 1.2.1 on, so that a 1.2.1 node
 connects only to peers of the 1.2 line. This is a networking policy; it does not
 affect the validity of blocks.
+:::
 
+コンセンサスの変更には、公開され検証できる仕様とソフトウェア、テスト可能な境界の動作、互換性のある展開、そしてネットワーク参加者による自発的な採用が必要である。
+
+::: {.en}
 Consensus changes require publicly inspectable specifications and software,
 testable boundary behavior, compatible deployments, and voluntary adoption by
 network participants.
+:::
 
-# References {.unnumbered}
+# 参考文献 / References {.unnumbered}
 
+S6/b 仕様書 [@rincoinS6BSpecFinal2026] は、補助金の計算とそのテストベクトルを定義する。シナリオ分析 [@rincoinAnalysis2026] は、検討されたほかのスケジュールとの比較を示す。
+
+::: {.en}
 The S6/b specification [@rincoinS6BSpecFinal2026] defines the subsidy
 arithmetic and its test vectors. The scenario analysis [@rincoinAnalysis2026]
 compares it with the other schedules that were considered.
+:::

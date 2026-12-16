@@ -90,7 +90,7 @@ def validate_sources() -> None:
         unresolved = sorted(document_keys - known)
         if unresolved:
             raise ValueError(f"Unresolved citation keys in {path.name}: {unresolved}")
-        if "# References" not in source:
+        if not re.search(r"^# (?:.* / )?References\b", source, re.MULTILINE):
             raise ValueError(f"Missing References section in {path.name}")
         used.update(document_keys)
 
