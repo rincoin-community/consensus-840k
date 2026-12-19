@@ -139,7 +139,7 @@ the old software stored that block as invalid and 1.2.0 keeps the mark; then eit
   then restart the node or let it reconnect to its peers.
 
 *2026-12-15:* the two chains share blocks 840,000 to 840,009, so use block **840,010** instead of
-840,000 in the last step. From **1.2.1** on neither step is needed: at its first start on such a data
+840,000 in the last step. From **1.2.1** ([release](https://github.com/Rin-coin/rincoin/releases/tag/v1.2.1), 2026-12-19) on neither step is needed: at its first start on such a data
 directory the node checks the blocks from 840,000 again under its own rules and moves to the 1.2
 chain by itself once it has peers of that chain. Only a pruned node that no longer has the blocks from
 840,000 on needs `-reindex`. This was tested with the data directory of a 1.1.0 node

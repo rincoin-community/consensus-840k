@@ -21,13 +21,14 @@ This repository is the record of the transition at height 840,000.
   ([`.qmd` source](analysis/Rincoin_Whitepaper.qmd)), version 2.1, in Japanese and English,
   describes Rincoin under the rules now in force on this chain.
 - **Development continues in [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin).** Rincoin
-  Community Core 1.2.0 was merged there on 2026-12-15. Version 1.2.1 is prepared there. It keeps the
+  Community Core 1.2.0 was merged there on 2026-12-15. Version 1.2.1 was released there on 2026-12-19
+  ([`v1.2.1`](https://github.com/Rin-coin/rincoin/releases/tag/v1.2.1)), the first release from that repository. It keeps the
   consensus rules of 1.2.0, raises the minimum peer protocol version from 840,000 from 70018 to 70019, and
   moves a node that ran other software past the height to this chain by itself
   ([tests](verification/core-1.2.1/)).
 
-The release of 1.2.1 closes this phase. After it the repository will be archived and stay available for
-reading.
+The release of 1.2.1 closes this phase. The former development repository `rincoin-community/rincoin-core`
+is archived. This repository will be archived as well and stay available for reading.
 
 ## Status before the height (2026-09-21, historical)
 
@@ -61,7 +62,7 @@ Kept as published, with the releases of October 2026 added at the time.
   at the time of writing.
 - **Releases.** Rincoin Community Core [`v1.2.0`](https://github.com/rincoin-community/rincoin-core/releases/tag/v1.2.0), the stable release that implements
   the transition, was published on 2026-10-11, after the public beta `v1.2.0-beta.1` and the release
-  candidate `v1.2.0rc1`. The executed
+  candidate `v1.2.0rc1`. [`v1.2.1`](https://github.com/Rin-coin/rincoin/releases/tag/v1.2.1) followed on 2026-12-19 from Rin-coin/rincoin. The executed
   tests, including a matrix of three implementations run against each other, are in
   [`verification/core-1.2.0-dev.2/`](verification/core-1.2.0-dev.2/).
 - **Operating through the height:** what node operators, pools, exchanges, Electrum servers and
