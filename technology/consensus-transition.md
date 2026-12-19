@@ -412,7 +412,7 @@ disconnects them. The test networks use the same values from their own transitio
   with transaction version 2. 1.1.0 requires the version "RIN3" there, and its chain continues with a
   different block 840,010. This is the separation described in
   [`replay-protection-comparison.md §4`](replay-protection-comparison.md#4-other-rule-differences-between-the-two-implementations).
-- **Rincoin Community Core 1.2.1** is prepared in
+- **Rincoin Community Core 1.2.1** was released on 2026-12-19 ([`v1.2.1`](https://github.com/Rin-coin/rincoin/releases/tag/v1.2.1)) from
   [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin), where development continues. The
   consensus rules are those of 1.2.0. It raises the peer protocol floor ([§7](#7-node-identity-and-peer-policy)),
   adds mainnet checkpoints that include blocks 840,000 and 840,010, and moves a data directory that

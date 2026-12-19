@@ -49,8 +49,9 @@ and constants are fixed as of 2026-09-21; the test vectors are part of the 1.2.0
   service bit is introduced.
 - **Timeline.** Rincoin Community Core 1.2.0 was released on 2026-10-11 ([`v1.2.0`](https://github.com/rincoin-community/rincoin-core/releases/tag/v1.2.0)); the
   executed tests are in [`../verification/core-1.2.0-dev.2/`](../verification/core-1.2.0-dev.2/).
-  Block 840,000 followed on 2026-11-30. Version 1.2.1 is prepared in
-  [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin), where development continues; its tests are
+  Block 840,000 followed on 2026-11-30. Version 1.2.1 was released on 2026-12-19
+  ([`v1.2.1`](https://github.com/Rin-coin/rincoin/releases/tag/v1.2.1)) from [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin), where development
+  continues; its tests are
   in [`../verification/core-1.2.1/`](../verification/core-1.2.1/).
 
 ## Documents
