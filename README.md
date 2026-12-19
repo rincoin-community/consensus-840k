@@ -18,8 +18,8 @@ This repository is the record of the transition at height 840,000.
   `000000031c1c3b8017518e42e229583dc15ea943059435a8ae65431a8768a0bb`, the block of the chain described
   here.
 - **Final whitepaper:** [`Rincoin_Whitepaper.pdf`](analysis/Rincoin_Whitepaper.pdf)
-  ([`.qmd` source](analysis/Rincoin_Whitepaper.qmd)), version 2.0, describes Rincoin under the rules now in
-  force on this chain.
+  ([`.qmd` source](analysis/Rincoin_Whitepaper.qmd)), version 2.1, in Japanese and English,
+  describes Rincoin under the rules now in force on this chain.
 - **Development continues in [Rin-coin/rincoin](https://github.com/Rin-coin/rincoin).** Rincoin
   Community Core 1.2.0 was merged there on 2026-12-15. Version 1.2.1 is prepared there. It keeps the
   consensus rules of 1.2.0, raises the minimum peer protocol version from 840,000 from 70018 to 70019, and
