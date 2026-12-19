@@ -1,6 +1,6 @@
 # Current status
 
-Updated 2026-12-18.
+Updated 2026-12-19.
 
 - [x] Coordination invitation: published (2026-08-01)
 - [x] Economic study summary: first publication (2026-08-02)
@@ -26,5 +26,6 @@ Updated 2026-12-18.
 - [x] Final whitepaper in English: published 2026-12-15 ([`analysis/Rincoin_Whitepaper.pdf`](analysis/Rincoin_Whitepaper.pdf))
 - [x] Japanese version added to the whitepaper (version 2.1): a machine translation, reviewed
 - [x] Tests of the changes for 1.2.1, among them the switch from the chain of 1.1.0: [`verification/core-1.2.1/`](verification/core-1.2.1/)
-- [ ] Release of `v1.2.1` from Rin-coin/rincoin: minimum peer protocol version 70019 from height 840,000, same consensus rules
+- [x] Release [`v1.2.1`](https://github.com/Rin-coin/rincoin/releases/tag/v1.2.1) from Rin-coin/rincoin: published 2026-12-19; minimum peer protocol version 70019 from height 840,000, same consensus rules
+- [x] Former development repository `rincoin-community/rincoin-core`: archived 2026-12-19
 - [ ] Archiving of this repository, after that release
